@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Liocruzz Ads</title>
+<meta name="claude:search" content="Liocruzz Ads ni tovuti ya matangazo ya biashara yenye ukurasa wa umma, User Dashboard na Admin Dashboard. Watumiaji hujisajili, kupost, kuhariri matangazo na kupokea ujumbe; admin huidhinisha matangazo, kusimamia watumiaji, categories, malipo na mipangilio. Inafanana na classifieds kama Jiji au OLX.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--br:#e2e8f0;--pr:#0d9488;--pr2:#ccfbf1;--ac:#f59e0b;--grad:linear-gradient(135deg,#0d9488,#2563eb);--ok:#16a34a;--bad:#dc2626;--warn:#c27803;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--card:#131c31;--tx:#e8eefc;--mu:#94a3b8;--br:#25324d;--pr2:#0f3b3a;--pr:#2dd4bf;--grad:linear-gradient(135deg,#0f766e,#1d4ed8)}}
+:root[data-theme="dark"]{--bg:#0b1120;--card:#131c31;--tx:#e8eefc;--mu:#94a3b8;--br:#25324d;--pr2:#0f3b3a;--pr:#2dd4bf;--grad:linear-gradient(135deg,#0f766e,#1d4ed8)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--pr)}h2,h3{margin:.2em 0 .6em}
+.top{display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--br);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer}.sp{flex:1}
+button,.btn{background:var(--grad);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:var(--pr2);color:var(--pr)}button.d{background:var(--bad)}button.o{background:var(--ok)}button.s{padding:5px 9px;font-size:13px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mu);font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:14px}
+.ad{padding:0;overflow:hidden;cursor:pointer}.ad .im{height:140px;background:var(--pr2);display:flex;align-items:center;justify-content:center;font-size:34px}
+.ad img{width:100%;height:140px;object-fit:cover}.ad .b{padding:12px}.pr{color:var(--pr);font-weight:700}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--pr2);color:var(--pr)}
+.Approved,.Paid{background:#d8f5e5;color:var(--ok)}.Pending{background:#fff0cf;color:var(--warn)}.Rejected,.Expired,.Blocked{background:#fde0e2;color:var(--bad)}
+.lay{display:grid;grid-template-columns:200px 1fr;gap:16px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;color:var(--tx);text-align:left}.nav button.on{background:var(--pr2);color:var(--pr)}
+@media(max-width:720px){.lay{grid-template-columns:1fr}.nav{flex-direction:row;overflow-x:auto}.nav button{white-space:nowrap}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}.stats b{font-size:26px;display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--br);text-align:left;vertical-align:middle;font-size:14px}
+.bar{height:10px;background:var(--grad);border-radius:6px}
+.mod{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}.mod .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.note{background:var(--pr2);border-radius:10px;padding:10px;margin-bottom:10px}
+.mu{color:var(--mu);font-size:13px}.hero{background:var(--grad);color:#fff;border-radius:18px;padding:26px 20px;margin-bottom:12px}.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;opacity:.92}.ad{transition:.2s}.ad:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0002}.card{box-shadow:0 1px 3px #0000000d}.tag.feat{background:var(--ac);color:#fff}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var KEY='liocruzz_v1',S,mem=null;
+function seed(){return{users:[{id:'u0',name:'Admin',email:'admin@liocruzz.com',pass:'admin123',phone:'',role:'admin',blocked:false,t:Date.now()}],
+cats:['Magari','Nyumba na Viwanja','Ajira','Vifaa vya Elektroniki','Huduma','Mitindo'],
+pkgs:[{n:'Kawaida',p:0,d:'Tangazo la kawaida'},{n:'Featured',p:10000,d:'Linaonekana juu ya orodha'},{n:'Premium',p:25000,d:'Juu kabisa + alama ya Premium'}],
+ads:[{id:'a1',uid:'u0',title:'Toyota IST 2008 inauzwa',desc:'Gari safi, ina usajili, bei inajadilika.',cat:'Magari',price:12500000,loc:'Dar es Salaam',img:'',status:'Approved',feat:false,t:Date.now(),exp:Date.now()+30*864e5},
+{id:'a2',uid:'u0',title:'Fremu ya kupangisha Kariakoo',desc:'Fremu kubwa, mtaa wa biashara.',cat:'Nyumba na Viwanja',price:450000,loc:'Kariakoo',img:'',status:'Approved',feat:true,t:Date.now(),exp:Date.now()+30*864e5}],
+msgs:[],favs:{},pays:[],notices:[],set:{name:'Liocruzz Ads',cur:'TZS',email:'info@liocruzz.com',days:30},session:null}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S)S=mem||seed()}
+function save(){S.lang=lang;mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value};
+function esc(s){return '\u2063'+String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})+'\u2064'}
+function money(n){return Number(n||0).toLocaleString('en-US')+' '+S.set.cur}
+function uid(p){return p+Math.random().toString(36).slice(2,9)}
+function me(){return S.users.find(function(u){return u.id===S.session})}
+function st(a){return a.status==='Approved'&&a.exp&&Date.now()>a.exp?'Expired':a.status}
+function ago(t){return new Date(t).toLocaleDateString(lang==='en'?'en-GB':'sw-TZ')}
+var view='ov',pub={q:'',c:''},modal='';
+function go(x){view=x;R()}
+function logout(){S.session=null;save();view='ov';R()}
+
+function R(){var u=me(),h;
+if(u&&u.blocked){S.session=null;u=null;alert('Akaunti yako imezuiwa.')}
+h=u?(u.role==='admin'?adminUI(u):userUI(u)):publicUI();
+$('app').innerHTML=tr(h+modal);document.documentElement.lang=lang}
+
+/* ---------- PUBLIC ---------- */
+function top(u){return '<div class="top"><span class="logo" onclick="view=\'ov\';modal=\'\';R()">'+esc(S.set.name)+'</span><span class="sp"></span><button class="g s" onclick="setLang()">🌐 '+(lang==='en'?'SW':'EN')+'</button>'+
+(u?'<span class="mu">'+esc(u.name)+'</span><button class="g" onclick="logout()">Toka</button>':'<button class="g" onclick="authM(\'login\')">Ingia</button><button onclick="authM(\'reg\')">Jisajili</button>')+'</div>'}
+function adCard(a){var f=a.feat;return '<div class="card ad" onclick="detail(\''+a.id+'\')"><div class="im">'+(a.img?'<img src="'+a.img+'" alt="">':'📦')+'</div><div class="b">'+(f?'<span class="tag feat"> Featured</span> ':'')+'<b>'+esc(a.title)+'</b><div class="pr">'+money(a.price)+'</div><div class="mu">'+esc(a.loc)+' · '+esc(a.cat)+'</div></div></div>'}
+function publicUI(){var l=S.ads.filter(function(a){return st(a)==='Approved'&&(!pub.c||a.cat===pub.c)&&(!pub.q||(a.title+a.desc+a.loc).toLowerCase().indexOf(pub.q.toLowerCase())>-1)});
+l.sort(function(a,b){var s=pub.s;return (b.feat?1:0)-(a.feat?1:0)||(s==='lo'?a.price-b.price:s==='hi'?b.price-a.price:b.t-a.t)});
+return top(null)+'<div class="wrap"><div class="hero"><h1>Karibu '+esc(S.set.name)+'</h1><p>Tafuta, tangaza na uza haraka.</p></div><div class="note mu"><b></b> — <span>Demo ya admin: admin@liocruzz.com / admin123</span></div>'+
+'<div class="row"><input id="q" placeholder="Tafuta tangazo..." value="'+esc(pub.q)+'" oninput="pub.q=this.value;keep(\'q\')"><select id="c" onchange="pub.c=this.value;R()"><option value="">Categories zote</option>'+S.cats.map(function(c){return '<option'+(pub.c===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><select onchange="pub.s=this.value;R()"><option value="">Mpya kwanza</option><option value="lo"'+(pub.s==='lo'?' selected':'')+'>Bei: chini hadi juu</option><option value="hi"'+(pub.s==='hi'?' selected':'')+'>Bei: juu hadi chini</option></select></div>'+
+'<div class="grid">'+(l.map(adCard).join('')||'<p class="mu">Hakuna matangazo yaliyopatikana.</p>')+'</div></div>'}
+function keep(id){var p=$(id).selectionStart;R();var e=$(id);e.focus();e.setSelectionRange(p,p)}
+function detail(id,nv){var a=S.ads.find(function(x){return x.id===id}),u=me(),fav=u&&(S.favs[u.id]||[]).indexOf(id)>-1;if(!nv){a.views=(a.views||0)+1;save()}
+modal='<div class="mod" onclick="if(event.target===this){modal=\'\';R()}"><div class="card">'+(a.img?'<img src="'+a.img+'" style="width:100%;border-radius:10px" alt="">':'')+
+'<h3>'+esc(a.title)+'</h3><div class="pr">'+money(a.price)+'</div><p>'+esc(a.desc)+'</p><p class="mu">'+esc(a.loc)+' · '+esc(a.cat)+' · '+ago(a.t)+' · 👁 '+(a.views||0)+'</p>'+
+'<button class="g s" onclick="fav(\''+id+'\')">'+(fav?'♥ Imehifadhiwa':'♡ Hifadhi')+'</button><hr><b>Wasiliana na muuzaji</b><label>Jina lako</label><input id="mn"><label>Simu au barua pepe</label><input id="mc"><label>Ujumbe</label><textarea id="mt" rows="3"></textarea>'+
+'<div class="row"><button onclick="sendMsg(\''+id+'\')">Tuma ujumbe</button><button class="g" onclick="modal=\'\';R()">Funga</button></div></div></div>';R()}
+function sendMsg(id){var a=S.ads.find(function(x){return x.id===id});if(!v('mn')||!v('mt')){alert('Jaza jina na ujumbe');return}
+S.msgs.push({id:uid('m'),adId:id,to:a.uid,from:v('mn'),contact:v('mc'),text:v('mt'),t:Date.now()});save();modal='';R();alert('Ujumbe umetumwa!')}
+function fav(id){var u=me();if(!u){modal='';authM('login');return}var f=S.favs[u.id]=S.favs[u.id]||[],i=f.indexOf(id);i>-1?f.splice(i,1):f.push(id);save();detail(id,1)}
+
+/* ---------- AUTH ---------- */
+function authM(m){var r=m==='reg';modal='<div class="mod" onclick="if(event.target===this){modal=\'\';R()}"><div class="card"><h3>'+(r?'Fungua akaunti':'Ingia')+'</h3>'+
+(r?'<label>Jina kamili</label><input id="an"><label>Simu</label><input id="ap">':'')+'<label>Barua pepe</label><input id="ae" type="email"><label>Nenosiri</label><input id="aw" type="password">'+
+'<div class="row"><button onclick="'+(r?'doReg()':'doLogin()')+'">'+(r?'Jisajili':'Ingia')+'</button><button class="g" onclick="authM(\''+(r?'login':'reg')+'\')">'+(r?'Nina akaunti':'Sina akaunti')+'</button></div></div></div>';R()}
+function doReg(){var e=v('ae').trim().toLowerCase();if(!v('an')||!e||v('aw').length<6){alert('Jaza jina, barua pepe na nenosiri (angalau herufi 6)');return}
+if(S.users.some(function(u){return u.email===e})){alert('Barua pepe tayari imetumika');return}
+var u={id:uid('u'),name:v('an'),email:e,phone:v('ap'),pass:v('aw'),role:'user',blocked:false,t:Date.now()};S.users.push(u);S.session=u.id;save();modal='';view='ov';R()}
+function doLogin(){var e=v('ae').trim().toLowerCase(),u=S.users.find(function(x){return x.email===e&&x.pass===v('aw')});
+if(!u){alert('Barua pepe au nenosiri si sahihi');return}if(u.blocked){alert('Akaunti imezuiwa');return}S.session=u.id;save();modal='';view='ov';R()}
+
+/* ---------- USER DASHBOARD ---------- */
+function shell(u,items,body){return top(u)+'<div class="wrap"><div class="lay"><div class="nav">'+items.map(function(i){return '<button class="'+(view===i[0]?'on':'')+'" onclick="go(\''+i[0]+'\')">'+i[1]+'</button>'}).join('')+'<button onclick="logout()">🚪 Toka</button></div><div>'+body+'</div></div></div>'}
+function userUI(u){var items=[['ov','🏠 Akaunti'],['new','➕ Post tangazo'],['my','📋 Matangazo yangu'],['msg','💬 Ujumbe'],['fav','♥ Favorites'],['prof','👤 Wasifu']],b='';
+var mine=S.ads.filter(function(a){return a.uid===u.id});
+if(view==='ov'){b='<h2>Karibu, '+esc(u.name)+'</h2>'+S.notices.map(function(n){return '<div class="note">📢 <b>'+esc(n.title)+'</b><br>'+esc(n.text)+'</div>'}).join('')+
+'<div class="stats"><div class="card"><b>'+mine.length+'</b>Matangazo</div><div class="card"><b>'+mine.filter(function(a){return st(a)==='Approved'}).length+'</b>Yaliyoidhinishwa</div><div class="card"><b>'+S.msgs.filter(function(m){return m.to===u.id}).length+'</b>Ujumbe</div><div class="card"><b>'+(S.favs[u.id]||[]).length+'</b>Favorites</div></div>'+
+'<div class="card"><b>Taarifa za akaunti</b><p>'+esc(u.email)+'<br>'+esc(u.phone||'Hakuna simu')+'<br><span class="mu">Alijiunga '+ago(u.t)+'</span></p></div>'}
+else if(view==='new'||view.indexOf('edit:')===0){var e=view.indexOf('edit:')===0?S.ads.find(function(a){return a.id===view.slice(5)}):null;e=e||{};
+b='<h2>'+(e.id?'Hariri tangazo':'Post tangazo jipya')+'</h2><div class="card"><label>Kichwa</label><input id="t" value="'+esc(e.title)+'"><label>Maelezo</label><textarea id="d" rows="4">'+esc(e.desc)+'</textarea>'+
+'<div class="row"><div><label>Category</label><select id="cat">'+S.cats.map(function(c){return '<option'+(e.cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></div><div><label>Bei ('+S.set.cur+')</label><input id="p" type="number" value="'+(e.price||'')+'"></div></div>'+
+'<label>Eneo</label><input id="l" value="'+esc(e.loc)+'"><label>Picha</label><input id="im" type="file" accept="image/*">'+
+(e.id?'':'<label>Kifurushi</label><select id="pk">'+S.pkgs.map(function(p){return '<option value="'+esc(p.n)+'">'+esc(p.n)+' — '+(p.p?money(p.p):'Bure')+' ('+esc(p.d)+')</option>'}).join('')+'</select>')+
+'<button onclick="saveAd(\''+(e.id||'')+'\')">'+(e.id?'Hifadhi mabadiliko':'Tuma kwa idhini')+'</button></div>'}
+else if(view==='my'){b='<h2>Matangazo yangu</h2><div class="tw"><table><tr><th>Tangazo</th><th>Bei</th><th>Hali</th><th>👁</th><th></th></tr>'+mine.map(function(a){return '<tr><td>'+esc(a.title)+'</td><td>'+money(a.price)+'</td><td><span class="tag '+st(a)+'">'+st(a)+'</span></td><td>'+(a.views||0)+'</td><td><button class="g s" onclick="go(\'edit:'+a.id+'\')">Hariri</button> <button class="d s" onclick="delAd(\''+a.id+'\')">Futa</button></td></tr>'}).join('')+'</table></div>'+(mine.length?'':'<p class="mu">Bado hujapost tangazo.</p>')}
+else if(view==='msg'){var m=S.msgs.filter(function(x){return x.to===u.id}).reverse();b='<h2>Ujumbe kutoka kwa wateja</h2>'+(m.map(function(x){var a=S.ads.find(function(y){return y.id===x.adId});return '<div class="card" style="margin-bottom:10px"><b>'+esc(x.from)+'</b> <span class="mu">'+esc(x.contact)+' · '+ago(x.t)+'</span><div class="mu">Kuhusu: '+esc(a?a.title:'')+'</div><p>'+esc(x.text)+'</p></div>'}).join('')||'<p class="mu">Hakuna ujumbe bado.</p>')}
+else if(view==='fav'){var f=(S.favs[u.id]||[]).map(function(i){return S.ads.find(function(a){return a.id===i})}).filter(Boolean);b='<h2>Favorites</h2><div class="grid">'+(f.map(adCard).join('')||'<p class="mu">Hakuna favorites.</p>')+'</div>'}
+else{b='<h2>Wasifu</h2><div class="card"><label>Jina</label><input id="pn" value="'+esc(u.name)+'"><label>Simu</label><input id="pp" value="'+esc(u.phone)+'"><button onclick="saveProf()">Hifadhi</button></div><div class="card" style="margin-top:12px"><b>Badilisha nenosiri</b><label>Nenosiri la sasa</label><input id="o" type="password"><label>Nenosiri jipya</label><input id="n" type="password"><button onclick="chPass()">Badilisha</button></div>'}
+return shell(u,items,b)}
+function saveAd(id){var u=me();if(!v('t')||!v('p')||!v('l')){alert('Jaza kichwa, bei na eneo');return}
+var f=$('im').files[0];if(f){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,600/i.width);c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);fin(id,c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)}else fin(id,null)}
+function fin(id,img){var u=me(),a;if(id){a=S.ads.find(function(x){return x.id===id});a.status='Pending'}else{a={id:uid('a'),uid:u.id,status:'Pending',feat:false,t:Date.now(),img:''};S.ads.push(a);
+var pk=S.pkgs.find(function(p){return p.n===v('pk')});if(pk&&pk.p)S.pays.push({id:uid('p'),adId:a.id,uid:u.id,pkg:pk.n,amt:pk.p,status:'Pending',t:Date.now()})}
+a.title=v('t');a.desc=v('d');a.cat=v('cat');a.price=+v('p');a.loc=v('l');if(img)a.img=img;save();view='my';R()}
+function delAd(id){if(!confirm('Futa tangazo hili?'))return;S.ads=S.ads.filter(function(a){return a.id!==id});save();R()}
+function saveProf(){var u=me();u.name=v('pn');u.phone=v('pp');save();R()}
+function chPass(){var u=me();if(v('o')!==u.pass||v('n').length<6){alert('Nenosiri la sasa si sahihi au jipya ni fupi (min 6)');return}u.pass=v('n');save();alert('Nenosiri limebadilishwa');R()}
+
+/* ---------- ADMIN DASHBOARD ---------- */
+function adminUI(u){var items=[['ov','📊 Muhtasari'],['ads','📋 Matangazo'],['us','👥 Watumiaji'],['cat','🏷 Categories'],['pay','💳 Malipo'],['rep','📈 Ripoti'],['bc','📢 Taarifa'],['set','⚙ Mipangilio']],b='';
+var users=S.users.filter(function(x){return x.role!=='admin'});
+if(view==='ov'){b='<h2>Muhtasari</h2><div class="stats"><div class="card"><b>'+users.length+'</b>Watumiaji</div><div class="card"><b>'+S.ads.length+'</b>Matangazo</div><div class="card"><b>'+S.ads.filter(function(a){return a.status==='Pending'}).length+'</b>Yanasubiri</div><div class="card"><b>'+money(S.pays.filter(function(p){return p.status==='Paid'}).reduce(function(s,p){return s+p.amt},0))+'</b>Mapato</div></div>'}
+else if(view==='ads'){b='<h2>Matangazo yote</h2><div class="tw"><table><tr><th>Tangazo</th><th>Mmiliki</th><th>Hali</th><th></th></tr>'+S.ads.map(function(a){var o=S.users.find(function(x){return x.id===a.uid});return '<tr><td>'+esc(a.title)+(a.feat?' ★':'')+'</td><td>'+esc(o?o.name:'-')+'</td><td><span class="tag '+st(a)+'">'+st(a)+'</span></td><td><button class="o s" onclick="setSt(\''+a.id+'\',\'Approved\')">Idhinisha</button> <button class="g s" onclick="setSt(\''+a.id+'\',\'Rejected\')">Kataa</button> <button class="d s" onclick="delAd(\''+a.id+'\')">Futa</button></td></tr>'}).join('')+'</table></div>'}
+else if(view==='us'){b='<h2>Watumiaji ('+users.length+')</h2><div class="tw"><table><tr><th>Jina</th><th>Barua pepe</th><th>Hali</th><th></th></tr>'+users.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.email)+'</td><td><span class="tag '+(x.blocked?'Blocked':'Approved')+'">'+(x.blocked?'Amezuiwa':'Hai')+'</span></td><td><button class="g s" onclick="blk(\''+x.id+'\')">'+(x.blocked?'Fungua':'Zuia')+'</button> <button class="d s" onclick="delU(\''+x.id+'\')">Futa</button></td></tr>'}).join('')+'</table></div>'}
+else if(view==='cat'){b='<h2>Categories</h2><div class="row"><input id="nc" placeholder="Category mpya"><button onclick="addCat()">Ongeza</button></div>'+S.cats.map(function(c,i){return '<div class="card" style="margin:8px 0;display:flex;justify-content:space-between;align-items:center">'+esc(c)+'<button class="d s" onclick="S.cats.splice('+i+',1);save();R()">Futa</button></div>'}).join('')}
+else if(view==='pay'){b='<h2>Vifurushi</h2><div class="stats">'+S.pkgs.map(function(p){return '<div class="card"><b>'+esc(p.n)+'</b>'+(p.p?money(p.p):'Bure')+'<div class="mu">'+esc(p.d)+'</div></div>'}).join('')+'</div><h3>Malipo</h3><div class="tw"><table><tr><th>Tangazo</th><th>Kifurushi</th><th>Kiasi</th><th>Hali</th><th></th></tr>'+S.pays.map(function(p){var a=S.ads.find(function(x){return x.id===p.adId});return '<tr><td>'+esc(a?a.title:'-')+'</td><td>'+esc(p.pkg)+'</td><td>'+money(p.amt)+'</td><td><span class="tag '+p.status+'">'+p.status+'</span></td><td>'+(p.status==='Pending'?'<button class="o s" onclick="paid(\''+p.id+'\')">Thibitisha</button>':'')+'</td></tr>'}).join('')+'</table></div>'+(S.pays.length?'':'<p class="mu">Hakuna malipo bado.</p>')}
+else if(view==='rep'){var mx=Math.max.apply(null,S.cats.map(function(c){return S.ads.filter(function(a){return a.cat===c}).length}).concat(1));
+b='<h2>Ripoti</h2><div class="stats">'+['Pending','Approved','Rejected','Expired'].map(function(s){return '<div class="card"><b>'+S.ads.filter(function(a){return st(a)===s}).length+'</b>'+s+'</div>'}).join('')+'<div class="card"><b>'+S.msgs.length+'</b>Ujumbe wote</div></div><div class="card"><b>Matangazo kwa category</b>'+S.cats.map(function(c){var n=S.ads.filter(function(a){return a.cat===c}).length;return '<div class="mu" style="margin-top:8px">'+esc(c)+' ('+n+')</div><div class="bar" style="width:'+(n/mx*100)+'%;min-width:4px"></div>'}).join('')+'</div>'}
+else if(view==='bc'){b='<h2>Tuma taarifa kwa watumiaji</h2><div class="card"><label>Kichwa</label><input id="bt"><label>Ujumbe</label><textarea id="bm" rows="3"></textarea><button onclick="bcast()">Tuma</button></div>'+S.notices.map(function(n,i){return '<div class="card" style="margin-top:8px"><b>'+esc(n.title)+'</b> <span class="mu">'+ago(n.t)+'</span><p>'+esc(n.text)+'</p><button class="d s" onclick="S.notices.splice('+i+',1);save();R()">Ondoa</button></div>'}).join('')}
+else{b='<h2>Mipangilio ya Website</h2><div class="card"><label>Jina la site</label><input id="sn" value="'+esc(S.set.name)+'"><label>Sarafu</label><input id="sc" value="'+esc(S.set.cur)+'"><label>Barua pepe ya mawasiliano</label><input id="se" value="'+esc(S.set.email)+'"><label>Siku za tangazo kuisha</label><input id="sd" type="number" value="'+S.set.days+'"><button onclick="saveSet()">Hifadhi</button> <button class="d" onclick="if(confirm(\'Futa data yote ya demo?\')){S=seed();save();R()}">Rudisha data ya mwanzo</button></div>'}
+return shell(u,items,b)}
+function setSt(id,s){var a=S.ads.find(function(x){return x.id===id});a.status=s;if(s==='Approved')a.exp=Date.now()+S.set.days*864e5;save();R()}
+function blk(id){var x=S.users.find(function(u){return u.id===id});x.blocked=!x.blocked;save();R()}
+function delU(id){if(!confirm('Futa akaunti hii na matangazo yake?'))return;S.users=S.users.filter(function(u){return u.id!==id});S.ads=S.ads.filter(function(a){return a.uid!==id});save();R()}
+function addCat(){var c=v('nc').trim();if(c&&S.cats.indexOf(c)<0){S.cats.push(c);save();R()}}
+function paid(id){var p=S.pays.find(function(x){return x.id===id});p.status='Paid';var a=S.ads.find(function(x){return x.id===p.adId});if(a)a.feat=true;save();R()}
+var lang=(S&&S.lang)||'en';
+function setLang(){lang=lang==='en'?'sw':'en';save();R()}
+var D={'Karibu, ':'Welcome, ','Karibu ':'Welcome to ',' — ':' ','Tafuta, tangaza na uza haraka.':'Search, advertise and sell fast.','Demo ya admin:':'Admin demo:','Tafuta tangazo...':'Search ads...','Categories zote':'All categories','Hakuna matangazo yaliyopatikana.':'No ads found.','Mpya kwanza':'Newest first','Bei: chini hadi juu':'Price: low to high','Bei: juu hadi chini':'Price: high to low','♥ Imehifadhiwa':'♥ Saved','♡ Hifadhi':'♡ Save','Wasiliana na muuzaji':'Contact the seller','Jina lako':'Your name','Simu au barua pepe':'Phone or email','<label>Ujumbe</label>':'<label>Message</label>','Tuma ujumbe':'Send message','Funga':'Close','Jaza jina na ujumbe':'Enter your name and message','Ujumbe umetumwa!':'Message sent!','Fungua akaunti':'Create account','Jina kamili':'Full name','Barua pepe tayari imetumika':'Email is already in use','Barua pepe au nenosiri si sahihi':'Incorrect email or password','Jaza jina, barua pepe na nenosiri (angalau herufi 6)':'Enter name, email and a password (at least 6 characters)','Barua pepe ya mawasiliano':'Contact email','Barua pepe':'Email','Nenosiri la sasa si sahihi au jipya ni fupi (min 6)':'Current password is wrong or the new one is too short (min 6)','Nenosiri la sasa':'Current password','Nenosiri jipya':'New password','Nenosiri limebadilishwa':'Password changed','Badilisha nenosiri':'Change password','Nenosiri':'Password','Nina akaunti':'I have an account','Sina akaunti':'No account yet','Akaunti yako imezuiwa.':'Your account has been blocked.','Akaunti imezuiwa':'Account blocked','Simu':'Phone','Ingia':'Log in','Jisajili':'Sign up','Toka':'Log out','🏠 Akaunti':'🏠 Account','➕ Post tangazo':'➕ Post an ad','📋 Matangazo yangu':'📋 My ads','💬 Ujumbe':'💬 Messages','👤 Wasifu':'👤 Profile','Yaliyoidhinishwa':'Approved','Taarifa za akaunti':'Account details','Hakuna simu':'No phone','Alijiunga ':'Joined ','Hariri tangazo':'Edit ad','Post tangazo jipya':'Post a new ad','Kichwa':'Title','Maelezo':'Description','Eneo':'Location','Picha':'Photo','Kifurushi':'Package','Bure':'Free','Hifadhi mabadiliko':'Save changes','Tuma kwa idhini':'Submit for approval','Jaza kichwa, bei na eneo':'Enter title, price and location','<th>Tangazo</th>':'<th>Ad</th>','Bei':'Price','Hali':'Status','Mmiliki':'Owner','Jina la site':'Site name','Jina':'Name','Kiasi':'Amount','Hariri':'Edit','Futa tangazo hili?':'Delete this ad?','Futa akaunti hii na matangazo yake?':'Delete this account and its ads?','Futa data yote ya demo?':'Delete all demo data?','Futa':'Delete','Bado hujapost tangazo.':'You have not posted an ad yet.','Hakuna ujumbe bado.':'No messages yet.','Hakuna favorites.':'No favorites yet.','Hakuna malipo bado.':'No payments yet.','Ujumbe kutoka kwa wateja':'Messages from customers','Ujumbe wote':'All messages','Ujumbe':'Messages','Kuhusu: ':'About: ','Wasifu':'Profile','Badilisha':'Change','Hifadhi':'Save','📊 Muhtasari':'📊 Overview','Muhtasari':'Overview','📋 Matangazo':'📋 Ads','👥 Watumiaji':'👥 Users','💳 Malipo':'💳 Payments','📈 Ripoti':'📈 Reports','📢 Taarifa':'📢 Notices','⚙ Mipangilio':'⚙ Settings','Watumiaji':'Users','Yanasubiri':'Awaiting review','Mapato':'Revenue','Matangazo yote':'All ads','Matangazo kwa category':'Ads by category','Matangazo yangu':'My ads','Matangazo':'Ads','Idhinisha':'Approve','Kataa':'Reject','Zuia':'Block','Fungua':'Unblock','Amezuiwa':'Blocked','>Hai</span>':'>Active</span>','Category mpya':'New category','Ongeza':'Add','Vifurushi':'Packages','Malipo':'Payments','Thibitisha':'Confirm','Ripoti':'Reports','Tuma taarifa kwa watumiaji':'Send a notice to users','Tuma':'Send','Ondoa':'Remove','Mipangilio ya Website':'Website Settings','Sarafu':'Currency','Siku za tangazo kuisha':'Ad expiry (days)','Rudisha data ya mwanzo':'Reset demo data'};
+var DK=Object.keys(D).sort(function(a,b){return b.length-a.length});
+function T(s){for(var i=0;i<DK.length;i++)if(s.indexOf(DK[i])>-1)s=s.split(DK[i]).join(D[DK[i]]);return s}
+function tr(h){var M='\u2063',N='\u2064';if(lang==='sw')return h.split(M).join('').split(N).join('');var p=h.split(M),o=T(p[0]);for(var i=1;i<p.length;i++){var q=p[i].split(N);o+=q[0]+T(q.slice(1).join(N))}return o}
+var _al=window.alert.bind(window),_cf=window.confirm.bind(window);
+window.alert=function(m){_al(lang==='en'?T(String(m)):m)};window.confirm=function(m){return _cf(lang==='en'?T(String(m)):m)};
+function bcast(){if(!v('bt')||!v('bm'))return;S.notices.unshift({title:v('bt'),text:v('bm'),t:Date.now()});save();R()}
+function saveSet(){S.set={name:v('sn')||'Liocruzz Ads',cur:v('sc')||'TZS',email:v('se'),days:+v('sd')||30};save();R()}
+R();
+</script>
+</body>
+</html>
